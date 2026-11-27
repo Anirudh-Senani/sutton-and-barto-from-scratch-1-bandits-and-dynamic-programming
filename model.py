@@ -27,8 +27,16 @@ def pull_arm(true_values, action, rng):
     # TODO: Return the arm's true value plus unit-normal noise from rng
     return float(true_values[action] + rng.normal())
 
-# Step 3 - sample_average_update (not yet solved)
-# TODO: implement
+# Step 3 - sample_average_update
+def sample_average_update(q_values, action_counts, action, reward):
+    # TODO: Update an action-value estimate incrementally from one new reward...
+    q_values_new = np.array(q_values.tolist())
+    action_counts_new = np.array(action_counts.tolist())
+
+    action_counts_new[action] += 1
+    q_values_new[action] += (reward - q_values_new[action])/action_counts_new[action]
+
+    return q_values_new, action_counts_new
 
 # Step 4 - epsilon_greedy_action (not yet solved)
 # TODO: implement
